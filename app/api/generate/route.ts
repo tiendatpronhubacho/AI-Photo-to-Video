@@ -16,7 +16,6 @@ export async function POST(req: NextRequest) {
     const input: Record<string, unknown> = {
       prompt: prompt.trim().slice(0, 2000),
       first_frame_image: images[0],
-      prompt_optimizer: true
     };
     if (images.length > 1) input.last_frame_image = images[images.length - 1];
     if (images.length > 2) input.reference_image_urls = images.slice(1, -1);
