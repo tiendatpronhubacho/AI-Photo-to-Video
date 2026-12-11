@@ -123,10 +123,13 @@ export default function MotionStudioPage() {
     }
   }, [images, ratio, title]);
 
+  useEffect(() => { urlsRef.current = urls; }, [urls]);
+  useEffect(() => { videoUrlRef.current = videoUrl; }, [videoUrl]);
+
   useEffect(() => () => {
     if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-    urls.forEach((url) => URL.revokeObjectURL(url));
-    if (videoUrl) URL.revokeObjectURL(videoUrl);
+    urlsRef.current.forEach((url) => URL.revokeObjectURL(url));
+    if (videoUrlRef.current) URL.revokeObjectURL(videoUrlRef.current);
   }, []);
 
   function selectImages(list?: FileList | File[]) {
@@ -214,8 +217,8 @@ export default function MotionStudioPage() {
   return (
     <main className={styles.page}>
       <header className={styles.nav}>
-        <Link className={styles.brand} href="/"><span className={styles.brandIcon}><Sparkles size={18}/></span><span>MOTIONLAB<small>MOTION STUDIO</small></span></a>
-        <a className={styles.back} href="/"><ArrowLeft size={14}/> Quay lại AI Studio</Link>
+        <Link className={styles.brand} href="/"><span className={styles.brandIcon}><Sparkles size={18}/></span><span>MOTIONLAB<small>MOTION STUDIO</small></span></Link>
+        <Link className={styles.back} href="/"><ArrowLeft size={14}/> Quay lại AI Studio</Link>
       </header>
       <section className={styles.hero}>
         <div className={styles.kicker}>SHOTCRAFT-STYLE · NO AI CREDITS</div>
