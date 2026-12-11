@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowLeft, Download, Film, ImagePlus, LoaderCircle, Play, Sparkles, X } from "lucide-react";
 import styles from "./page.module.css";
 
@@ -84,6 +85,8 @@ export default function MotionStudioPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const rafRef = useRef<number | null>(null);
+  const urlsRef = useRef<string[]>([]);
+  const videoUrlRef = useRef("");
 
   useEffect(() => {
     let active = true;
@@ -211,8 +214,8 @@ export default function MotionStudioPage() {
   return (
     <main className={styles.page}>
       <header className={styles.nav}>
-        <a className={styles.brand} href="/"><span className={styles.brandIcon}><Sparkles size={18}/></span><span>MOTIONLAB<small>MOTION STUDIO</small></span></a>
-        <a className={styles.back} href="/"><ArrowLeft size={14}/> Quay lại AI Studio</a>
+        <Link className={styles.brand} href="/"><span className={styles.brandIcon}><Sparkles size={18}/></span><span>MOTIONLAB<small>MOTION STUDIO</small></span></a>
+        <a className={styles.back} href="/"><ArrowLeft size={14}/> Quay lại AI Studio</Link>
       </header>
       <section className={styles.hero}>
         <div className={styles.kicker}>SHOTCRAFT-STYLE · NO AI CREDITS</div>
