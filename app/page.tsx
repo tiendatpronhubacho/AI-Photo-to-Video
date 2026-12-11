@@ -82,7 +82,7 @@ export default function Home() {
   }
   const busy = stage === "starting" || stage === "processing";
   return <main className="shell">
-    <header className="topbar"><a className="brand" href="#"><span className="brand-icon"><WandSparkles size={19}/></span><span>MOTION<span className="brand-accent">LAB</span><small>AI CREATIVE STUDIO</small></span></a><div className="top-right"><span className="status-dot"/> AI VIDEO STUDIO <span className="top-pill">BETA</span></div></header>
+    <header className="topbar"><a className="brand" href="#"><span className="brand-icon"><WandSparkles size={19}/></span><span>MOTION<span className="brand-accent">LAB</span><small>AI CREATIVE STUDIO</small></span></a><div className="top-right"><span className="status-dot"/> AI VIDEO STUDIO <span className="top-pill">BETA</span></div><a href="/motion-studio" style={{color:"#e7bd83",fontSize:12,fontWeight:700,textDecoration:"none",marginLeft:14}}>MOTION STUDIO ↗</a></header>
     <section className="hero"><div className="eyebrow"><Sparkles size={14}/> FROM STILL TO CINEMATIC</div><h1>Biến ảnh tĩnh thành<br/><span>thước phim sống động.</span></h1><p>Chọn nhiều ảnh, sắp xếp câu chuyện bằng khung hình đầu và cuối, rồi để AI tạo chuyển động.</p></section>
     <section className="workspace">
       <div className="panel input-panel"><div className="panel-heading"><div><span className="step">01</span><div><h2>Bộ ảnh của bạn</h2><p>Chọn tối đa 10 ảnh cho một video</p></div></div><span className="optional">JPG · PNG · WEBP</span></div>
